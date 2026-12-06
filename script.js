@@ -306,3 +306,4 @@ $("google-btn").addEventListener("click", googleLogin);
 $("auth-switch").addEventListener("click", () => setAuthMode(authMode === "login" ? "signup" : "login"));
 $("item-date").value = new Date().toISOString().slice(0,10);
 renderHome(); boot();
+if(auth) onAuthStateChanged(auth, u => { if(u && u.isAnonymous) signOut(auth); });
