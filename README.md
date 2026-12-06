@@ -8,7 +8,8 @@ A responsive student Design Studio prototype for reporting and browsing lost and
 - Browse listings with keyword search and category/type filters
 - Report a lost or found item
 - Shared, live listings across browsers using Firebase Authentication and Cloud Firestore
-- Optional WhatsApp contact button with a pre-filled message
+- Google/email login; private in-app messaging between users; photo upload
+- My Items dashboard: edit, delete, mark recovered (owner only, enforced by Firestore rules)
 - The original poster can mark their report recovered; the change syncs for everyone
 - Responsive layout for phones and laptops
 
@@ -23,14 +24,11 @@ This is a static website. It can be deployed on GitHub Pages or Netlify. Because
 - `index.html` — page structure
 - `style.css` — responsive styling
 - `script.js` — interface, Firebase connection, live listings, and WhatsApp links
+- `firestore.rules` — security rules to paste into Firebase
 - `firebase-config.js` — your Firebase web-app configuration (fill in your own values)
 - `FIREBASE_SETUP.md` — beginner-friendly Firebase setup and testing guide
 - `PROJECT_GUIDE.md` — project explanation and presentation guide
 
 ## Important notes
 
-- The four sample listings are illustrative demo data.
-- The optional photo picker currently shows a local preview only; images are not uploaded to the shared database.
-- WhatsApp contact details are public listing data. Only add a number with the owner's permission.
-- Anonymous authentication is not student verification. Get college approval and add proper student authentication/moderation before a real campus-wide launch.
-- Reports from the previous browser-only version are not automatically migrated.
+- Accounts are open to anyone; add college-email verification and moderation before a real campus launch.

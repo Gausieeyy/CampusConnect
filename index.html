@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14213d">
   <title>CampusConnect — Lost & Found</title>
- <link rel="stylesheet" href="./style.css?v=4">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
@@ -13,19 +13,14 @@
       <span class="brand-mark">CC</span>
       <span><strong>CampusConnect</strong><small>Campus Lost & Found</small></span>
     </a>
-    
     <nav aria-label="Main navigation">
       <button class="nav-link active" data-page="home">Home</button>
       <button class="nav-link" data-page="browse">Browse items</button>
       <button class="nav-link" data-page="report">Report an item</button>
+      <button class="nav-link" data-page="mine">My items</button>
+      <button class="nav-link" data-page="messages">Messages</button>
     </nav>
-
-    <button id="theme-toggle" class="theme-toggle"
-            type="button" aria-label="Switch to dark mode">
-      <span id="theme-icon">☾</span>
-      <span>Theme</span>
-    </button>
-
+    <div id="auth-area"></div>
   </header>
 
   <main class="container">
@@ -89,7 +84,7 @@
     </section>
 
     <section id="page-report" class="page" hidden>
-      <div class="page-intro"><span class="eyebrow">Help your campus community</span><h1>Report an item</h1><p>Provide clear details so the right person can recognise the item.</p></div>
+      <div class="page-intro"><span class="eyebrow">Help your campus community</span><h1 id="report-title">Report an item</h1><p>Provide clear details so the right person can recognise the item.</p></div>
       <div class="form-layout">
         <form id="report-form" class="report-form">
           <div class="form-row">
@@ -108,15 +103,24 @@
             <label>Date<input id="item-date" type="date" required></label>
           </div>
           <label>Description<textarea id="item-description" rows="4" maxlength="400" placeholder="Colour, brand, distinctive marks or other useful details…" required></textarea></label>
-          <label>WhatsApp number (optional)<input id="item-whatsapp" type="tel" inputmode="numeric" maxlength="18" placeholder="e.g. 919876543210"><small>Include country code. A 10-digit Indian mobile number is also accepted. It is shown only when someone opens this listing.</small></label>
-          <label class="upload-label">Optional photo <input id="item-photo" type="file" accept="image/*"><small>For this demo, images are previewed locally and are not uploaded to a server.</small></label>
+          <label class="upload-label">Optional photo <input id="item-photo" type="file" accept="image/*"><small>Photos are automatically shrunk and saved with your report.</small></label>
           <div id="photo-preview" class="photo-preview" hidden></div>
-          <div class="privacy-note"><strong>Privacy tip:</strong> Add a WhatsApp number only if you are comfortable being contacted. Don’t include phone numbers, home addresses or student ID numbers in the public description.</div>
-          <button class="btn btn-primary submit-btn" type="submit">Submit report <span>→</span></button>
+          <div class="privacy-note"><strong>Privacy tip:</strong> People contact you through private in-app messages, so your phone number stays hidden. Don’t include phone numbers, home addresses or student ID numbers in the public description.</div>
+          <button class="btn btn-primary submit-btn" type="submit"><span id="submit-text">Submit report</span> <span>→</span></button>
           <p id="form-message" class="form-message" role="status"></p>
         </form>
         <aside class="side-note"><div class="side-icon">✦</div><h3>A helpful report makes a difference.</h3><p>Use a specific item name and mention where and when it was last seen or found.</p><hr><h4>What happens next?</h4><ol><li>Your report is saved online and appears for everyone using CampusConnect.</li><li>Other users can search for matching details.</li><li>Arrange any handover through an appropriate campus office or supervised public location.</li></ol></aside>
       </div>
+    </section>
+
+    <section id="page-mine" class="page" hidden>
+      <div class="page-intro"><span class="eyebrow">Your dashboard</span><h1>My items</h1><p>Reports you posted. Only you can edit, delete or mark them recovered.</p></div>
+      <div id="mine-listings" class="listing-grid"></div>
+    </section>
+
+    <section id="page-messages" class="page" hidden>
+      <div class="page-intro"><span class="eyebrow">Private and safe</span><h1>Messages</h1><p>Chat with people about lost and found items. Your phone number is never shown.</p></div>
+      <div class="chat-layout"><div id="thread-list" class="thread-list"></div><div id="thread-view" class="thread-view"></div></div>
     </section>
 
     <section id="page-detail" class="page" hidden>
@@ -126,6 +130,20 @@
   </main>
 
   <footer><div class="footer-inner"><div class="brand footer-brand"><span class="brand-mark">CC</span><span><strong>CampusConnect</strong><small>Lost & Found Portal</small></span></div><p>A student-focused Design Studio prototype.</p><small>Student prototype · Shared listings use Firebase.</small></div></footer>
+  <dialog id="auth-dialog" class="auth-dialog">
+    <form id="auth-form" class="auth-form">
+      <button type="button" class="dialog-close" data-auth-close aria-label="Close">×</button>
+      <h2 id="auth-title">Log in</h2>
+      <button type="button" class="btn btn-outline google-btn" id="google-btn">Continue with Google</button>
+      <p class="or-line">or use email</p>
+      <label id="name-row" hidden>Your name<input id="auth-name" maxlength="40" autocomplete="name"></label>
+      <label>Email<input id="auth-email" type="email" required autocomplete="email"></label>
+      <label>Password<input id="auth-password" type="password" minlength="6" required autocomplete="current-password"></label>
+      <button class="btn btn-primary" type="submit" id="auth-submit">Log in</button>
+      <p id="auth-msg" class="auth-msg" role="alert"></p>
+      <button type="button" class="text-button" id="auth-switch">New here? Create an account</button>
+    </form>
+  </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script type="module" src="script.js"></script>
 </body>
